@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart Quantity</title>
+    <style>
+      *{
+        font-family: Arial, Helvetica, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Cart Quantity</p>
+
+    <button onclick="console.log(`Cart Quantity: ${quantity}`)">
+      Show Quantity
+    </button>
+    <button onclick="updateQuantity(1)">Add to Cart</button>
+
+    <button onclick="updateQuantity(2)">+2</button>
+
+    <button onclick="updateQuantity(3)">+3</button>
+
+    <button onclick="resetQuantity()">Reset Cart</button>
+
+    <script>
+      let quantity = 0;
+      function updateQuantity(quantityToAdd) {
+        quantity += quantityToAdd;
+        console.log(`Cart Quantity: ${quantity}`);
+      }
+
+      function resetQuantity() {
+        quantity = 0;
+        console.log(`Cart Reset`);
+        console.log(`Cart Quantity: ${quantity}`);
+      }
+    </script>
+  </body>
+</html>
