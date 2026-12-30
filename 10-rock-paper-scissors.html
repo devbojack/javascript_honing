@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock, Pape, Scissor</title>
+    <link rel="stylesheet" href="/styles/10-rock-paper-scissors.css" />
+  </head>
+  <body>
+    <p class="title">Rock Paper Scissors</p>
+    <button onclick="decideWinner('rock')" class="move-btn">
+      <img class="move-icon" src="assets/rock-emoji.png" alt="" />
+    </button>
+    <button onclick="decideWinner('paper')" class="move-btn">
+      <img class="move-icon" src="assets/paper-emoji.png" alt="" />
+    </button>
+    <button onclick="decideWinner('scissors')" class="move-btn">
+      <img class="move-icon" src="assets/scissors-emoji.png" alt="" />
+    </button>
+
+    <p class="js-status results"></p>
+    <p class="js-moves results"></p>
+    <p class="js-score results"></p>
+    <button onclick="resetScore()" class="reset-score-btn">Reset Score</button>
+
+    <!-- SCRIPT -->
+    <script src="/scripts/10-rock-paper-scissors.js"></script>
+  </body>
+</html>

@@ -21,6 +21,8 @@
     <p class="js-score"></p>
     <button onclick="resetScore()">Reset Score</button>
 
+    <p><a href="/10-rock-paper-scissors.html">Click here</a> for the full version</p>
+
     <!-- SCRIPT -->
     <script>
       let statement = "";
@@ -40,7 +42,7 @@
         storeScore();
         document.querySelector(".js-status").innerHTML = null;
         document.querySelector(".js-moves").innerHTML = null;
-        document.querySelector(".js-score").innerHTML =    `Wins: ${score.wins}, Losses: ${score.loses}, Ties: ${score.ties}`;;
+        document.querySelector(".js-score").innerHTML = `Wins: ${score.wins}, Losses: ${score.loses}, Ties: ${score.ties}`;;
       }
       function getComputerMove() {
         let target = Math.random();
