@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM</title>
+  </head>
+  <body>
+    <h1>DOM</h1>
+    <p>Document Object Model</p>
+    <p>- document.title</p>
+    <p>- document.body</p>
+    <p>- document.innerHTML</p>
+    <button onclick="useInnerHTML()">User innerHTML</button>
+    <button onclick="helloAgainBtn()">Hello Again Btn</button>
+    <button class="js-button">Non-First Button</button>
+    <p style="font-family: &quot;Courier New&quot;, Courier, monospace">
+      Check console for more
+    </p>
+
+    <script>
+      // document.title
+      console.log(document.title);
+      document.title = "Good Job!";
+
+      // document.body
+      console.log(document.body);
+      console.log(typeof document.body);
+
+      // innerHTML
+      //   console.log(document.body.innerHTML); Prints body in console
+      function useInnerHTML() {
+        document.body.innerHTML = "Hello Again!";
+      }
+
+      // innerHTML Resets
+      function helloAgainBtn() {
+        document.body.innerHTML = "<button>Hello Again</button>";
+      }
+
+      // querySelector()
+      // Gets element in the page
+      //    Gets the first button on the page
+      console.log(document.querySelector("button"));
+      //     Gets the html in first button on the page
+      console.log(document.querySelector("button").innerHTML);
+      // Changes the html in the first button on the page
+      document.querySelector("button").innerHTML = "Changed btn";
+
+      // GETTING USING THE CLASS ATTRIBUTE
+      // Class selector
+      const buttonElement = document.querySelector(".js-button");
+      console.log(buttonElement);
+
+      
+    </script>
+  </body>
+</html>

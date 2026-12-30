@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Objects</title>
+  </head>
+  <body>
+    <h1>Objects</h1>
+    <h3>Topics</h3>
+    <p>- Objects</p>
+    <p>- JSON</p>
+    <p>- localStorage</p>
+    <p>- Destructuring</p>
+    <p>- Shorthand Property</p>
+    <p>- Shorthand Method</p>
+
+    <script>
+      const product = {
+        name: "Socks",
+        price: 1090,
+      };
+
+      console.log(product);
+      // Accessing a property value
+      // Using dot notation
+      console.log(product.name);
+      console.log(product.price);
+      // Using bracket notation (Best used with
+      //      properties that don't work with dot notation)
+      //
+      // Example
+      //  product.delivery-time (JS assumets the '-' in btwn
+      //  to be a minus operator instead)
+      // Hence: product['delivery-time'] is used.
+      console.log(product["name"]);
+
+      // Updating a property
+      product.name = "Cotton socks";
+      console.log(product.name);
+
+      // Adding a property
+      product.newProperty = true;
+      console.log(product);
+
+      // Deleting a property
+      delete product.newProperty;
+      console.log(product);
+
+      // Adding property using bracket notation
+      product["delivery-time"] = "1 Day";
+      console.log(product["delivery-time"]);
+
+      // Using bracket notation in initialization
+      const product2 = {
+        name: "Jeans",
+        "delivery-time": "1 Day",
+        // Nested Objects
+        rating: {
+          stars: 4.5,
+          count: 85,
+        },
+        // Function in an object
+        fun: function function1() {
+          console.log("Function inside object");
+        },
+      };
+
+      console.log(product2);
+      console.log(product2.rating);
+      console.log(product2.rating.stars);
+      console.log(product2.fun);
+
+      // Other examples of functions in objects:
+      console.log(typeof console);
+      console.log(typeof console.log);
+      console.log(typeof Math); // Object
+      console.log(typeof Math.random); //
+
+      // USING JSON
+      // JSON does not support functions
+      let jsoned = JSON.stringify(product2);
+      console.log(jsoned);
+      console.log(typeof jsoned);
+
+      let parsed = JSON.parse(jsoned);
+      console.log(parsed);
+      console.log(typeof parsed);
+
+      console.log("localStorage--------------------------------------");
+      // USING localStorage
+      localStorage.setItem("message", "Message value");
+      let myMessage = localStorage.getItem("message") || "Empty Message";
+
+      // Saving an object in localstorage
+      localStorage.setItem("product", JSON.stringify(product2));
+      // Accessing an object in local storage
+      newProduct = JSON.parse(localStorage.getItem("product"));
+      console.log(newProduct);
+      // Deleting a variable in storage
+      localStorage.removeItem("product");
+      console.log("Destructuring--------------------------------------");
+      // OBJECT DESTRUCTURING
+      const sms = {
+        message: "Good job",
+        phone: "0827829173",
+      };
+      const { message, phone } = sms;
+      console.log(`Message: ${message}`);
+      console.log(`Phone: ${phone}`);
+
+      // Shorthand Property
+      console.log("Shorthand property--------------------------------------");
+      const copiedSms = {
+        message,
+        phone,
+      };
+      console.log(`Copied SMS`);
+      console.log(copiedSms.message);
+      console.log(copiedSms.phone);
+
+      console.log("Shorthand method--------------------------------------");
+      // Shorthand method
+      const object5 = {
+        message,
+        method() {
+          console.log("Shorthand Method");
+        },
+        // Same as
+        // method: function function1(){
+        // console.log("Shorthand Method");
+        // }
+      };
+      object5.method();
+    </script>
+  </body>
+</html>

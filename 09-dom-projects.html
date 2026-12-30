@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Project</title>
+  </head>
+  <body>
+    <!-- YOUTUBE SUBSCRIBE -->
+    <p>YouTube Subscribe Button</p>
+
+    <button onclick="subscribe()" class="js-subscribe-btn">Subscribe</button>
+
+    <div style="height: 40px"></div>
+    <!-- ROCK PAPER SCISSORS -->
+    <p>Rock Paper Scissors</p>
+    <p><a href="/09-rock-paper-scissors.html">Click here</a></p>
+
+    <div style="height: 40px"></div>
+
+    <!-- AMAZON SHIPPING CALCULATOR -->
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders over $40 = FREE shipping</p>
+
+    <div>
+      <input
+        onkeydown="handleKeyDown(event)"
+        ;
+        type="number"
+        placeholder="Cost of order"
+        class="js-order-cost"
+      />
+      <button onclick="calculateCost()">Calculate</button>
+      <p class="js-total-cost"></p>
+    </div>
+
+    <div style="height: 40px"></div>
+    <p><a href="">CSS version of these projects</a></p>
+
+    <!-- SCRIPT -->
+    <script>
+      // SUBSCRIBE
+      function subscribe() {
+        const btnElement = document.querySelector(".js-subscribe-btn");
+        btnElement.innerHTML =
+          btnElement.innerText === "Subscribed" ? "Subscribe" : "Subscribed";
+      }
+
+      //   AMAZON SHIPPING CALCULATOR
+      function handleKeyDown(event) {
+        if (event.key === "Enter") {
+          calculateCost();
+        }
+      }
+      function calculateCost() {
+        let totalElement = document.querySelector(".js-total-cost");
+        let orderCost = document.querySelector(".js-order-cost").value;
+        orderCost = Number(orderCost);
+        console.log(orderCost);
+        if (orderCost && orderCost > 0) {
+          orderCost = orderCost < 40 ? orderCost + 10 : orderCost;
+          totalElement.innerHTML = `$` + orderCost;
+        } else {
+          totalElement.innerHTML = null;
+        }
+      }
+    </script>
+  </body>
+</html>

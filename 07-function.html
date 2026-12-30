@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions</title>
+    <style>
+        *{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+    </head>
+
+  <body>
+    <h1>Functions</h1>
+    <p>
+        Parameter: Puts a value into a function
+    </p>
+    <p style="font-family: &quot;Courier New&quot;, Courier, monospace">
+      Open Console for script details
+    </p>
+    
+
+    <script>
+      function calculateTax(price, tRate = 12) {
+        console.log(price * (tRate / 100));
+      }
+
+      calculateTax(1000);
+      calculateTax(3000, 10);
+      calculateTax(100, 16);
+    </script>
+  </body>
+</html>
