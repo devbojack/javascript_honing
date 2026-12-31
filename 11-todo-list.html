@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="/styles/11-todo-list.css" />
+  </head>
+  <body>
+    <!-- HTML -->
+    <p class="title">Todo List Practice 1</p>
+    <div class="other-grid">
+      <input
+        type="text"
+        placeholder="Todo name"
+        class="js-name-input"
+        onkeydown="handleKeyDown(event)"
+      />
+      <button onclick="addTodo()">Add</button>
+    </div>
+
+    <p class="title">Todo List Practice 2</p>
+    <div class="other-grid">
+      <input
+        type="text"
+        placeholder="Todo name"
+        class="js-list-input"
+        onkeydown="handle2KeyDown(event)"
+      />
+      <button onclick="addTodoList()">Add</button>
+    </div>
+    <div class="js-todo-list"></div>
+
+    <p class="title">Todo List</p>
+    <div class="todo-grid">
+      <input
+        type="text"
+        placeholder="Todo name"
+        class="js-todo-name-input"
+        onkeydown="handleObjectKeyDown(event)"
+      />
+      <input
+        type="date"
+        class="js-todo-date-input"
+        onkeydown="handleObjectKeyDown(event)"
+      />
+      <button onclick="addObjectToList()" class="add-btn">Add</button>
+    </div>
+    <div class="js-object-list todo-list-grid"></div>
+
+    <!-- SCRIPTS -->
+    <script src="scripts/11-todo-list.js"></script>
+  </body>
+</html>

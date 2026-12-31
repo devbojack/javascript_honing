@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrays and Loops</title>
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Arrays and Loops</h1>
+    <p style="font-family: &quot;Courier New&quot;, Courier, monospace">
+      Open console for more
+    </p>
+    <hr />
+    <h2>Array</h2>
+    <p>- Mixed array</p>
+    <p>- typeof array (An array is an object) : typeof myArray</p>
+    <p>- Check if it's an array : Array.isArray(myArray)</p>
+    <p>- Length of array: myArray.length</p>
+    <p>- Adding to an array : myArray.push(newValue)</p>
+    <p>- Pop an item from the array: myArray.pop()</p>
+    <p>- splice an array: myArray.splice(0,1)</p>
+    <p>- Arrays are references, Destructuring</p>
+    <div style="margin-bottom: 40px"></div>
+    <h2>Loops</h2>
+    <p>- While Loop (Best for non-standard loop)</p>
+    <p>- For Loop (Best for standard loop)</p>
+    <p>- More features of loops: break, continue, loops inside a function</p>
+  
+
+    <script>
+      const myArray = [10, 20, 30];
+      console.log(myArray);
+
+      console.log(myArray[0]);
+      myArray[0] = 99;
+      console.log(myArray);
+
+      // Mixed Array
+      const mixedArray = [1, "Hello", true, { name: "socks" }, [1, 2]];
+      // Check if it is an Array
+      console.log(Array.isArray(mixedArray));
+      // Array is an object
+      console.log(typeof [1, 2]);
+      // Length of array
+      console.log(myArray.length);
+      // Adding to end of array
+      myArray.push(100);
+      console.log(myArray);
+      // Removing an item in the array
+      myArray.pop();
+      // Specifies what to remove
+      myArray.splice(0, 1);
+      console.log(myArray);
+
+      // Loops
+      let i = 0;
+      // While loop
+      // Syntax :
+      //      while (condition){
+      //          statement
+      //          increment steps
+      //       }
+      while (i <= 5) {
+        console.log(i);
+        i++;
+      }
+
+      // For Loop
+      for (let i = 1; i < 6; i++) {
+        console.log(`i : ${i}`);
+      }
+      // Example of non-standard loop
+      let randomNumber = 0;
+      while (randomNumber < 0.5) {
+        randomNumber = Math.random();
+      }
+      console.log(randomNumber);
+
+      // Accumulator pattern
+      const nums = [1, 2, 3, 12, 4, 11];
+      let total = 0;
+
+      for (let i = 0; i < nums.length; i++) {
+        const num = nums[i];
+        total += num;
+      }
+      console.log(total);
+
+      // Doubling using accumulator pattern
+      const numsDoubled = [];
+      for (let i = 0; i < nums.length; i++) {
+        const num = nums[i] * 2;
+        numsDoubled[i] = num;
+      }
+
+      console.log(numsDoubled);
+
+      // Arrays are references
+      // Example: This 2 point to the same mem location
+      const array1 = [1, 2, 3];
+      const array2 = array1;
+      array1.push(4);
+      console.log(array1);
+      console.log(array2);
+
+      // Making a copy using slice()
+      // Example: The 2 point to 2 different mem locations
+      array3 = array1.slice();
+      array1.push(5);
+      console.log(array1);
+      console.log(array3);
+
+      // Destructuring
+      const array4 = [1, 2, 3];
+      const [firstValue, secondValue] = array4;
+      console.log(firstValue);
+      console.log(secondValue);
+
+      // LOOPS
+      console.log(
+        "continue & break----------------------------------------------",
+      );
+      // break and continue
+      for (let i = 0; i <= 10; i++) {
+        if (i % 3 === 0) {
+          // Skips through
+          continue;
+        }
+        console.log(i);
+        if (i === 8) {
+          // Breaks the loop
+          break;
+        }
+      }
+
+      // Loops inside a function
+      console.log('Loops inside a function------------------------------')
+      function doubleArray(nums){
+        let arrayDouble = [];
+        for(let i = 0; i < nums.length; i++){
+          if (nums[i] == 0){
+            continue;
+          }
+          arrayDouble.push(nums[i] * 2);
+        }
+        return arrayDouble;
+      }
+
+      console.log(doubleArray([1,2,3,4,0,12,19]));
+    </script>
+  </body>
+</html>
