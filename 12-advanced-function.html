@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Funtions</title>
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+      }
+      button {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Advanced Functions</h1>
+    <p>1. Functions are values</p>
+    <p>2. setTimeout() and setInterval()</p>
+    <p>3. forEach()</p>
+    <p>4. Arrow functions, addEventListener()</p>
+    <p>5. filter() .map()</p>
+    <p>6. Closure</p>
+
+    <button onclick="" class="js-btn">Click</button>
+    <button onclick="" class="js-remove-btn">Remove Click</button>
+    <h2>Event Listener</h2>
+    <p>
+      .addEventListener - Let's us run some code when we interact with an
+      element
+    </p>
+
+    <!-- SCRIPTS -->
+    <script>
+      // Functions
+      function greeting() {
+        console.log("Hello!");
+      }
+      greeting();
+
+      // Functions as variables
+      // You can add the greeting function name or omit it
+      // The shortcut is:
+      // const function1 = function greeting(){}
+      const function1 = function () {
+        console.log("Hello2");
+      };
+      console.log(function1);
+      console.log(typeof function1);
+      function1();
+
+      // Advantages of the first one
+      // 1. Easier to read
+      // 2. Hoisting
+
+      // Method - A function saved inside an object
+      const object1 = {
+        num: 2,
+        fun: function () {
+          // same as: fun: function greeting(){...}
+          console.log("Hello3");
+        },
+      };
+      object1.fun();
+
+      // Passing a value into a function
+      function display(params) {
+        console.log(params);
+      }
+      display(2);
+
+      // Passing a function inside a function.
+      // The function passed in is called a
+      //    callback function
+      function run(param) {
+        param();
+      }
+
+      run(function () {
+        console.log("Hello4");
+      });
+
+      // Asynchronous code
+      // Advantage: Runs in the background
+      // setTimeOut()
+      // Opposite: A synchronous code will wait for one line to finish
+      //    before going to the next line
+      console.log("setTimeout()---------------------------------------");
+      // setTimeout(function () {
+      //   console.log("Timeout");
+      //   console.log("Timeout 2");
+      // }, 3000);
+      console.log("next line");
+      // setInterval()
+      console.log("setInterval()---------------------------------------");
+      // setInterval(function(){
+      // console.log(`Interval ${Date.now()}`);
+      // }, 3000);
+
+      console.log("next line 2");
+
+      // Looping through an array
+      console.log(
+        "loop through an array using forEach---------------------------------------",
+      );
+      ["make dinner", "wash dishes", "watch youtube"].forEach(
+        function (value, index) {
+          if (value === "wash dishes") {
+            // This does the same this as continue
+            //    in the for loop
+            // For break, it's better to use the for loop
+            return;
+          }
+          console.log(`${index} - ${value}`);
+        },
+      );
+
+      // Arrow functions
+      // A shorter way to write functions
+      console.log("Arrow functions---------------------------------------");
+      const arrowFunction = (param, param2) => {
+        console.log("Hello");
+        return param + param2;
+      };
+      console.log(arrowFunction(1, 2));
+
+      // Having one param - Remove the brackets
+      const oneParam = (param) => {
+        console.log(param * 2);
+      };
+      oneParam(3);
+
+      // One line arrow function
+      const onLine = () => 2 + 3;
+      console.log(onLine());
+
+      // Using arrowFunctions in forEach
+      ["make dinner", "wash dishes", "watch youtube"].forEach((value, index) =>
+        console.log(`${index} - ${value}`),
+      );
+
+      // Shorthand method syntax
+      const object2 = {
+        method() {
+          console.log("Shorthand method syntax");
+        },
+      };
+
+      //____________________________________________________________________
+      /// addEventListener()
+      const btnElement = document.querySelector(".js-btn");
+      const eventListener = () => {
+        console.log("Click");
+      };
+      btnElement.addEventListener("click", eventListener);
+
+      /// Remove eventListener()
+      btnElement.removeEventListener("click", eventListener);
+
+      btnElement.addEventListener("click", () => {
+        console.log("Click2");
+      });
+      //____________________________________________________________________
+      // filter()
+      console.log(
+        [1, 2, -4, 5].filter((value, index) => {
+          if (value >= 0) {
+            return true;
+          } else {
+            return false;
+          }
+          // Same as
+          // return value >= 0;
+        }),
+      );
+      //____________________________________________________________________
+      // map()
+      console.log([1,2,34].map((value, index)=>{
+        return value * 2;
+      }));
+      //Shortcut
+      console.log([1,2,34].map((value, index)=> value * 3));
+    </script>
+  </body>
+</html>
